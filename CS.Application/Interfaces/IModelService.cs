@@ -4,5 +4,7 @@ namespace CS.Application.Services;
 
 public interface IModelService
 {
-    Task<IEnumerable<ModelResponseDto>> GetModelsByMakeAsync(Guid makeId);
+    Task<ModelResponseDto> CreateAsync(ModelRequestDto request);
+    Task<IEnumerable<ModelResponseDto?>> GetAllAsync(Guid? makeId);
+    Task<ModelResponseDto?> GetByIdAsync(Guid id);
 }

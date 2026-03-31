@@ -20,6 +20,7 @@ public static class InfrastructureServiceRegistration
         services.AddScoped<ICarInventoryQuery, CarInventoryQuery>();
         services.AddScoped<IMakeRepository, MakeRepository>();
         services.AddScoped<IModelRepository, ModelRepository>();
+        services.AddScoped<IModelQuery, ModelQuery>();
         services.AddScoped<IMovementQuery, MovementQuery>();
 
         services.AddDbContext<AppDbContext>(options =>

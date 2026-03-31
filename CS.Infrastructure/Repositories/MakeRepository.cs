@@ -39,4 +39,16 @@ public class MakeRepository : IMakeRepository
         return await connection.QueryFirstOrDefaultAsync<Make>(sql, new { Id = id });
     }
 
+    public async Task CreateAsync(Make make)
+    {
+        using var connection = _connectionFactory.CreateConnection();
+
+        var sql = """
+            INSERT INTO Make (Id, Name, Country, Factor)
+            VALUES (@Id, @Name, @Country, @Factor)
+        """;
+
+        await connection.ExecuteAsync(sql, make);
+    }
+
 }
